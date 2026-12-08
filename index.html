@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Suivi personnel de l'humeur, privé et hors ligne.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Humeur</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">JOURNAL PERSONNEL</div><h1>Humeur</h1></div>
+    <button id="installBtn" class="icon-btn" hidden aria-label="Installer l'application" title="Installer">＋</button>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="Navigation">
+      <button class="tab active" data-tab="saisie">Saisie</button>
+      <button class="tab" data-tab="historique">Historique</button>
+      <button class="tab" data-tab="stats">Statistiques</button>
+    </nav>
+
+    <section id="saisie" class="view active">
+      <div class="date-line" id="todayLabel"></div>
+      <div class="panel">
+        <h2>Comment tu te sens ?</h2>
+        <p class="muted">Choisis le niveau qui correspond le mieux à ton humeur.</p>
+        <div class="mood-grid" id="moodChoices"></div>
+        <div class="field-row">
+          <label for="slot">Moment</label>
+          <select id="slot">
+            <option value="matin">Matin</option>
+            <option value="midi">Midi</option>
+            <option value="soir">Soir</option>
+            <option value="autre">Autre moment</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="entryTime">Heure</label>
+          <input id="entryTime" type="time">
+        </div>
+        <div class="field">
+          <label for="note">Note <span class="muted">(facultatif)</span></label>
+          <textarea id="note" rows="2" maxlength="500" placeholder="Quelques mots sur ta journée…"></textarea>
+        </div>
+        <button id="saveBtn" class="primary" disabled>Enregistrer mon humeur</button>
+        <div id="saveFeedback" class="feedback" role="status"></div>
+      </div>
+      <p class="privacy"><span>🔒</span> Tes données restent sur cet appareil. Aucun compte, aucun serveur.</p>
+    </section>
+
+    <section id="historique" class="view">
+      <div class="section-head"><div><div class="eyebrow">TES MESURES</div><h2>Historique</h2></div>
+        <button id="exportBtn" class="secondary">Exporter CSV</button></div>
+      <div class="field-row date-filter"><label for="historyDate">Afficher le jour</label><input id="historyDate" type="date"></div>
+      <div id="historyList" class="entry-list"></div>
+      <div class="danger-zone"><button id="deleteAllBtn" class="text-danger">Supprimer toutes les données</button></div>
+    </section>
+
+    <section id="stats" class="view">
+      <div class="section-head"><div><div class="eyebrow">PRENDRE DU RECUL</div><h2>Statistiques</h2></div></div>
+      <div class="field-row"><label for="period">Période</label>
+        <select id="period"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option><option value="365">12 derniers mois</option></select>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card"><span class="muted">Moyenne des mesures</span><strong id="overallAvg">—</strong><small id="overallCount">Aucune mesure</small></article>
+        <article class="stat-card"><span class="muted">Jours renseignés</span><strong id="daysCount">0</strong><small>avec au moins une mesure</small></article>
+      </div>
+      <div class="panel chart-panel"><h3>Évolution quotidienne</h3><p class="muted tiny">Moyenne des mesures de chaque jour. Les jours sans saisie restent vides.</p><div id="trendChart" class="chart"></div></div>
+      <div class="panel"><h3>Répartition des humeurs</h3><div id="distribution"></div></div>
+      <div class="panel"><h3>Selon le moment</h3><div id="slotStats"></div></div>
+      <div class="panel"><h3>Calendrier du mois</h3><div class="calendar-head"><button id="prevMonth" class="circle-btn">‹</button><strong id="monthLabel"></strong><button id="nextMonth" class="circle-btn">›</button></div><div class="calendar" id="calendar"></div><p class="tiny muted">La couleur représente la moyenne du jour. Une case vide signifie aucune saisie.</p></div>
+      <div class="footnote">Les moyennes sont calculées à partir des mesures enregistrées, sans assimiler les jours sans saisie à une humeur neutre.</div>
+    </section>
+  </main>
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm">
+      <div class="dialog-head"><h2>Modifier la mesure</h2><button class="circle-btn" value="cancel" aria-label="Fermer">×</button></div>
+      <input type="hidden" id="editId">
+      <div class="field"><label for="editDate">Date</label><input id="editDate" type="date" required></div>
+      <div class="field"><label for="editTime">Heure</label><input id="editTime" type="time" required></div>
+      <div class="field"><label for="editSlot">Moment</label><select id="editSlot"><option value="matin">Matin</option><option value="midi">Midi</option><option value="soir">Soir</option><option value="autre">Autre moment</option></select></div>
+      <div class="field"><label for="editMood">Humeur (1 à 7)</label><select id="editMood"></select></div>
+      <div class="field"><label for="editNote">Note</label><textarea id="editNote" rows="3" maxlength="500"></textarea></div>
+      <button id="updateBtn" class="primary" value="default">Enregistrer les modifications</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
